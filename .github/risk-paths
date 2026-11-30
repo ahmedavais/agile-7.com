@@ -1,0 +1,3 @@
+# High-risk paths beyond karkhana's defaults: checks and config whose mistakes reach production quietly
+sensors/**
+astro.config.mjs
