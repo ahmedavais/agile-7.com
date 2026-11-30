@@ -1,3 +1,8 @@
-# High-risk paths beyond karkhana's defaults: checks and config whose mistakes reach production quietly
+# High-risk paths beyond karkhana's defaults: checks, secrets and config whose mistakes reach production quietly
 sensors/**
 astro.config.mjs
+src/lib/live-checks.ts
+src/lib/site-links.ts
+src/lib/page-meta.ts
+src/lib/public-path.ts
+src/lib/share-card.ts
