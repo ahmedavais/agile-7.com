@@ -42,10 +42,15 @@ const panelsOf = (chart: string): Panel[] =>
 const rowsOf = (chart: string): Row[] =>
   [...chart.matchAll(ROW)].map(([, label = '', body = '']) => ({ label, cells: captured(CELL, body) }));
 
-const directions = (values: number[]) => values.slice(1).map((value, index) => Math.sign(value - (values[index] ?? value)));
+const drawnValues = (panel: Panel) => {
+  const [first, last] = panel.ends.map((end) => Number(end.value));
+  const firstHeight = panel.dotHeights.at(0) ?? 0;
+  const lastHeight = panel.dotHeights.at(-1) ?? 0;
+  const perHeight = lastHeight === firstHeight ? 0 : ((last ?? 0) - (first ?? 0)) / (lastHeight - firstHeight);
+  return panel.dotHeights.map((height) => ((first ?? 0) + (height - firstHeight) * perHeight).toFixed(2));
+};
 
-const risesAsDrawn = (panel: Panel, row: Row) =>
-  directions(row.cells.map(Number)).join() === directions(panel.dotHeights.map((height) => -height)).join();
+const valuesAsDrawn = (panel: Panel, row: Row) => drawnValues(panel).join() === row.cells.join();
 
 const endsMatch = (panel: Panel, row: Row, rounds: string[]) => {
   const [first, last] = panel.ends;
@@ -59,7 +64,7 @@ const readsAsDrawn = (panel: Panel, row: Row | undefined, rounds: string[]) =>
   && row.cells.length === panel.dotHeights.length
   && rounds.length === row.cells.length
   && endsMatch(panel, row, rounds)
-  && risesAsDrawn(panel, row);
+  && valuesAsDrawn(panel, row);
 
 const misreadPanels = (chart: string) => {
   const rows = rowsOf(chart);
