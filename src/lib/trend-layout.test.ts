@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { trendLayout } from './trend-layout';
+import { trendLayout, valueDrawnAt } from './trend-layout';
 
 describe('trendLayout', () => {
   it('has no points when there are no values', () => {
@@ -37,5 +37,16 @@ describe('trendLayout', () => {
       { x: 200 / 3, y: 0 },
       { x: 100, y: 50 },
     ]);
+  });
+});
+
+describe('valueDrawnAt', () => {
+  it('reads back the value a point was drawn at, including a line that ends where it started and a value off the scale', () => {
+    const scale = { from: 3.5, to: 5 };
+    const values = [4, 4.3, 5.2, 4];
+
+    const read = trendLayout(values, scale).map((point) => valueDrawnAt(point.y, scale));
+
+    expect(read.map((value) => value.toFixed(2))).toEqual(['4.00', '4.30', '5.20', '4.00']);
   });
 });

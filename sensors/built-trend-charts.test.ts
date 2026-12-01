@@ -1,11 +1,12 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { expect, it } from 'vitest';
+import { valueDrawnAt, type Scale } from '../src/lib/trend-layout';
 
 const DIST = join(import.meta.dirname, '..', 'dist');
-const TREND_CHART = /<figure class="chart trend-chart">[\s\S]*?<\/figure>/g;
+const TREND_CHART = /<figure class="chart trend-chart" data-scale-from="([^"]*)" data-scale-to="([^"]*)">[\s\S]*?<\/figure>/g;
 const PANEL = /<li><span class="trend-label">([^<]*)<\/span>([\s\S]*?)<\/li>/g;
-const DOT_HEIGHT = /class="trend-dot" style="[^"]*top: ([\d.]+)%/g;
+const DOT_HEIGHT = /class="trend-dot" style="[^"]*top: (-?[\d.]+)%/g;
 const END = /<span>(\S+) ([\d.]+)<\/span>/g;
 const COLUMN = /<th scope="col">([^<]*)<\/th>/g;
 const ROW = /<tr><th scope="row">([^<]*)<\/th>([\s\S]*?)<\/tr>/g;
@@ -27,7 +28,11 @@ const pages = existsSync(DIST)
   : [];
 
 const charts = pages.flatMap((page) =>
-  [...readFileSync(join(DIST, page), 'utf8').matchAll(TREND_CHART)].map(([chart]) => ({ page, chart })),
+  [...readFileSync(join(DIST, page), 'utf8').matchAll(TREND_CHART)].map(([chart, from, to]) => ({
+    page,
+    chart,
+    scale: { from: Number(from), to: Number(to) },
+  })),
 );
 
 const captured = (pattern: RegExp, text: string) => [...text.matchAll(pattern)].map((match) => match[1] ?? '');
@@ -42,15 +47,13 @@ const panelsOf = (chart: string): Panel[] =>
 const rowsOf = (chart: string): Row[] =>
   [...chart.matchAll(ROW)].map(([, label = '', body = '']) => ({ label, cells: captured(CELL, body) }));
 
-const drawnValues = (panel: Panel) => {
-  const [first, last] = panel.ends.map((end) => Number(end.value));
-  const firstHeight = panel.dotHeights.at(0) ?? 0;
-  const lastHeight = panel.dotHeights.at(-1) ?? 0;
-  const perHeight = lastHeight === firstHeight ? 0 : ((last ?? 0) - (first ?? 0)) / (lastHeight - firstHeight);
-  return panel.dotHeights.map((height) => ((first ?? 0) + (height - firstHeight) * perHeight).toFixed(2));
-};
+interface Axes {
+  rounds: string[];
+  scale: Scale;
+}
 
-const valuesAsDrawn = (panel: Panel, row: Row) => drawnValues(panel).join() === row.cells.join();
+const valuesAsDrawn = (panel: Panel, row: Row, scale: Scale) =>
+  panel.dotHeights.map((height) => valueDrawnAt(height, scale).toFixed(2)).join() === row.cells.join();
 
 const endsMatch = (panel: Panel, row: Row, rounds: string[]) => {
   const [first, last] = panel.ends;
@@ -58,24 +61,23 @@ const endsMatch = (panel: Panel, row: Row, rounds: string[]) => {
     && first?.round === rounds.at(0) && last?.round === rounds.at(-1);
 };
 
-const readsAsDrawn = (panel: Panel, row: Row | undefined, rounds: string[]) =>
+const readsAsDrawn = (panel: Panel, row: Row | undefined, { rounds, scale }: Axes) =>
   row !== undefined
   && row.label === panel.label
-  && row.cells.length === panel.dotHeights.length
   && rounds.length === row.cells.length
   && endsMatch(panel, row, rounds)
-  && valuesAsDrawn(panel, row);
+  && valuesAsDrawn(panel, row, scale);
 
-const misreadPanels = (chart: string) => {
+const misreadPanels = (chart: string, scale: Scale) => {
   const rows = rowsOf(chart);
-  const rounds = captured(COLUMN, chart).slice(1);
+  const axes = { rounds: captured(COLUMN, chart).slice(1), scale };
   const panels = panelsOf(chart);
-  const unmatched = panels.filter((panel, index) => !readsAsDrawn(panel, rows[index], rounds)).map((panel) => panel.label);
+  const unmatched = panels.filter((panel, index) => !readsAsDrawn(panel, rows[index], axes)).map((panel) => panel.label);
   return rows.length === panels.length ? unmatched : [...unmatched, `${rows.length} rows for ${panels.length} panels`];
 };
 
 it('reads out every value a trend chart draws, so screen readers reach the middle rounds too', () => {
-  const misread = charts.flatMap(({ page, chart }) => misreadPanels(chart).map((panel) => `${page}: ${panel}`));
+  const misread = charts.flatMap(({ page, chart, scale }) => misreadPanels(chart, scale).map((panel) => `${page}: ${panel}`));
 
   expect(charts.length).toBeGreaterThan(0);
   expect(misread).toEqual([]);

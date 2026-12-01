@@ -29,7 +29,7 @@ const panels = trends.map((trend) => {
 });
 ---
 
-<figure class="chart trend-chart">
+<figure class="chart trend-chart" data-scale-from={scale.from} data-scale-to={scale.to}>
   <figcaption>
     <span class="chart-title">{title}</span>
     <span class="chart-note">{note}</span>
