@@ -13,3 +13,7 @@ export function trendLayout(values: number[], scale: Scale): Point[] {
   const down = (value: number) => ((scale.to - value) / (scale.to - scale.from)) * 100;
   return values.map((value, index) => ({ x: across(index), y: down(value) }));
 }
+
+export function valueDrawnAt(y: number, scale: Scale): number {
+  return scale.to - (y / 100) * (scale.to - scale.from);
+}
