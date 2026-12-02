@@ -11,6 +11,7 @@ const END = /<span>(\S+) ([\d.]+)<\/span>/g;
 const COLUMN = /<th scope="col">([^<]*)<\/th>/g;
 const ROW = /<tr><th scope="row">([^<]*)<\/th>([\s\S]*?)<\/tr>/g;
 const CELL = /<td>([^<]*)<\/td>/g;
+const TABLE_HIDDEN_FROM_SIGHT = /<div class="sr-only"><table>/;
 
 interface Panel {
   label: string;
@@ -81,4 +82,11 @@ it('reads out every value a trend chart draws, so screen readers reach the middl
 
   expect(charts.length).toBeGreaterThan(0);
   expect(misread).toEqual([]);
+});
+
+it('keeps each trend chart\'s table inside .sr-only, so sighted readers see only the panels', () => {
+  const tablesOnScreen = charts.filter(({ chart }) => !TABLE_HIDDEN_FROM_SIGHT.test(chart)).map(({ page }) => page);
+
+  expect(charts.length).toBeGreaterThan(0);
+  expect(tablesOnScreen).toEqual([]);
 });
