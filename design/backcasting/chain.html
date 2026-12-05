@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=IBM+Plex+Mono:wght@400;500&display=block" rel="stylesheet">
+<style>
+  :root { --fg: #1f1d1a; --muted: #57524a; --accent: #277773; --wall: #f1eee6; }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 760px; height: 1000px; overflow: hidden; background: var(--wall); }
+  svg { position: absolute; inset: 0; }
+  .note { position: absolute; width: 280px; padding: 14px 18px; font-family: Inter, sans-serif; font-size: 25px; line-height: 1.25; color: var(--fg); box-shadow: 0 1px 3px rgba(0,0,0,.18); }
+  .y { background: #f3d36b; } .t { background: #9fd8d3; } .c { background: #f2a99a; } .p { background: #c9b8e8; }
+  .goal { background: #277773; color: #fff; font-weight: 600; }
+  .end { position: absolute; font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 26px; color: var(--fg); }
+  .side { position: absolute; font-family: 'IBM Plex Mono', monospace; font-size: 26px; color: var(--accent); writing-mode: vertical-rl; }
+</style>
+</head>
+<body>
+  <svg width="760" height="1000" viewBox="0 0 760 1000" fill="none" stroke="#43c1bb" stroke-width="7">
+    <polyline points="220,860 540,760 220,660 540,560 220,460 540,360 220,260 540,150" />
+    <g stroke="#277773" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="24" y1="920" x2="24" y2="110" />
+      <polyline points="12,126 24,110 36,126" />
+      <line x1="736" y1="110" x2="736" y2="920" />
+      <polyline points="724,904 736,920 748,904" />
+    </g>
+  </svg>
+
+  <div class="end" style="left:80px; top:950px">Today</div>
+  <div class="end" style="left:410px; top:30px">2035</div>
+
+  <div class="note y" style="left:80px;  top:810px">Double down on the core delivery practice</div>
+  <div class="note t" style="left:400px; top:710px">Experiments to test market fit</div>
+  <div class="note c" style="left:80px;  top:610px">Consultants who can explain the offerings</div>
+  <div class="note p" style="left:400px; top:510px">People hired for the new services</div>
+  <div class="note y" style="left:80px;  top:410px">A track record: NPS, referrals, case studies</div>
+  <div class="note t" style="left:400px; top:310px">Thought leadership through conferences and content</div>
+  <div class="note c" style="left:80px;  top:210px">Access to C-suite and repeat buyers</div>
+  <div class="note goal" style="left:400px; top:90px">Several service lines that feed each other</div>
+
+  <div class="side" style="left:38px; top:300px; transform: rotate(180deg)">built forward from today</div>
+  <div class="side" style="left:692px; top:260px">worked out backward from 2035</div>
+</body>
+</html>

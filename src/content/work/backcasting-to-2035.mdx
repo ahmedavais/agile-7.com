@@ -4,9 +4,14 @@ summary: An executive team's last round of goal setting left them with metrics t
 date: 2021-10-15
 ---
 
+import FlowDiagram from '../../components/FlowDiagram.astro';
+import Spectrum from '../../components/Spectrum.astro';
+
 Partway through the offsite, one leader said the group wasn't aligned enough on 2035 to start working back from it. Others felt the exercise was too broad while immediate needs went unsolved. By the close, the team had kept 2035 by consent and named the first steps toward a new direction. Here's how we got there.
 
 An executive team in the software industry asked me to help them look 15 years ahead. Their last round of goal setting had been rushed. Too few people took part, with too little preparation, and it produced a reworded vision statement and metrics the team itself described as darts thrown in the dark. This time the CEO wanted a vivid, shared story of the company in 2035, one that could connect each consultant's daily work to the long-term goals. Over three months I worked with the CEO and Chief People Officer to design a leadership offsite, then facilitated a full day with their senior and executive leaders using backcasting: describe the future you want, then work backward to find the steps that connect it to today.
+
+![A backcasting wall: tape timelines run from today on the left to 2035 on the right. Notes about the current state cluster at today, three lines fan out to Future 1, 2 and 3 at 2035, and an arrow points back from 2035 to today.](./images/backcasting-wall.png)
 
 ## Homework before the room
 
@@ -29,11 +34,35 @@ The design had a physical side too. I asked for a room where everyone could sit 
 
 We opened with consent to the agenda, then a proposal to use consent as the decision method and rounds as the default way of talking. The group added its own working agreements: no devices, breaks every 90 minutes, ELMO ("enough, let's move on"), make each other look good, make your voice heard, and one item for the bike rack: we need to be aligned on what happens Monday.
 
+<Spectrum
+  title="A decision by consent stays within everyone's range of tolerance"
+  source="Consent and consensus, from the flipchart at the offsite"
+  from="everyone's preference"
+  to="beyond someone's tolerance"
+  options={[
+    { name: 'Consensus', points: ["Everyone's preference"] },
+    { name: 'Consent', points: ["Within everyone's range of tolerance", 'Good enough for now, safe enough to try'], highlight: true },
+    { name: 'Objection', points: ["Beyond someone's range of tolerance"] },
+  ]}
+/>
+
 Next came a postcard exercise. Each leader picked three postcards from a table of images and told the story behind each pick. We pulled out the shared threads: setting out on a quest, riding the wave, focus and intention, and a coined word, "nervicited," for nervous and excited at once.
+
+We used ORID as a retrospective reflection mechanism during natural break points. ORID is a facilitation sequence that moves a group from objective facts through reactions and interpretation to a decision.
+
+<FlowDiagram
+  title="ORID: four questions for reflecting at each break"
+  steps={[
+    { label: 'objective', detail: 'what?' },
+    { label: 'reflective', detail: 'gut?' },
+    { label: 'interpretive', detail: 'so what?' },
+    { label: 'decisional', detail: 'now what?' },
+  ]}
+/>
 
 ## Arguing about the date
 
-The first backcasting conversation got stuck on the date. Leaders proposed 2036 (an even 15 years), 2041 (20 years), 2025 (closer and more actionable), 2028 (two election cycles), and January 1, 2035 (a specific day). I used ORID, a facilitation sequence that moves a group from objective facts through reactions and interpretation to a decision, to work through it. After a consent round the group kept 2035. It was a big, memorable notch on the calendar, and a strategy run well would keep iterating anyway. They also debated adding a sixth dimension for social impact and folded it into the existing five.
+The first backcasting conversation got stuck on the date. Leaders proposed 2036 (an even 15 years), 2041 (20 years), 2025 (closer and more actionable), 2028 (two election cycles), and January 1, 2035 (a specific day). After a consent round the group kept 2035. It was a big, memorable notch on the calendar, and a strategy run well would keep iterating anyway. They also debated adding a sixth dimension for social impact and folded it into the existing five.
 
 That half hour paid for itself. The date was low stakes, which made it a safe first consent decision, and it showed everyone how the rest of the day would work.
 
@@ -69,6 +98,8 @@ Then we narrowed to the thread with the most energy, interlocking services, and 
 5. Consultants who can explain what the offerings are
 6. Experiments to test market fit
 7. Before any of it, doubling down on the core delivery practice
+
+![The same chain read forward, as notes climbing from today to 2035: double down on the core delivery practice, experiments to test market fit, consultants who can explain the offerings, people hired for the new services, a track record of NPS, referrals and case studies, thought leadership through conferences and content, access to C-suite and repeat buyers, and at the top, several service lines that feed each other.](./images/backcasting-chain.png)
 
 From there they sketched forward: define the possible revenue streams, decide whether to hire, build, or acquire the skills, give each service its own P&L, prove one new revenue stream profitable, then scale. With the chain on the wall, they could see how much of the 2035 work started in the next year.
 
