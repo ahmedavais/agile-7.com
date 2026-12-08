@@ -16,6 +16,9 @@ jobs:
   downgrade-guard:
     uses: ahmedavais/karkhana/.github/workflows/downgrade-guard.yml@main
 
+  fresh-release-guard:
+    uses: ahmedavais/karkhana/.github/workflows/fresh-release-guard.yml@main
+
   site:
     permissions:
       contents: read
@@ -33,7 +36,7 @@ jobs:
     uses: ahmedavais/karkhana/.github/workflows/risk-tier.yml@main
 
   failed-update-alarm:
-    needs: [duplication, downgrade-guard, site, risk-tier]
+    needs: [duplication, downgrade-guard, fresh-release-guard, site, risk-tier]
     if: failure()
     permissions:
       pull-requests: write
