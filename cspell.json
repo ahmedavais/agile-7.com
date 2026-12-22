@@ -5,6 +5,7 @@
     "src/**/*.{mdx,md,astro,ts}",
     "docs/**/*.md",
     "AGENTS.md",
+    "REVIEW.md",
     "sensors/**/*.ts",
     "design/**/*.html"
   ],
