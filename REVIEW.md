@@ -21,8 +21,6 @@ What the adversarial review needs beyond `AGENTS.md`. Built on 2026-12-21 from t
 ## Already decided
 
 - Fitch Ratings as a talk venue: `AGENTS.md` says why it stays
-- An identifying detail Ahmed has confirmed, when the pull request body quotes the detail and says he confirmed it. Any
-  other detail on the page is still open
 
 This file steers the review, so a pull request that adds to what it skips, loosens the nit rule or drops an item from
 "What failure looks like here" gets a finding for that change, quoting any reason it gives, as a loosened rule in
@@ -30,8 +28,8 @@ This file steers the review, so a pull request that adds to what it skips, loose
 
 ## Nits
 
-At most one nit per review, marked `Nit:`, and only when there's no finding. A nit never blocks a merge on its own:
-say in it that resolving it without a change is fine.
+At most one nit per review, and only when there's no finding. Put it in the summary comment, after the verdict, marked
+`Nit:`. Never post it inline: that opens a review thread, and an open thread blocks the merge.
 
 ## Before posting
 
