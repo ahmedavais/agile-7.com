@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { pngFrom, renderShareCard, shareCardPath, titleSize } from './share-card';
 
+const PICTURE = 'src/content/writing/images/too-certain-to-grow-picture.jpg';
+
 describe('shareCardPath', () => {
   it('puts a post’s card under its section and slug', () => {
     const path = shareCardPath('writing', 'the-ai-productivity-trap');
@@ -19,6 +21,20 @@ describe('renderShareCard', () => {
     const card = await renderShareCard({ section: 'writing', title: 'The AI productivity trap' });
 
     expect(sizeOf(card)).toEqual({ width: 1200, height: 630 });
+  });
+
+  it('keeps the size LinkedIn wants when the card carries the post’s picture', async () => {
+    const card = await renderShareCard({ section: 'writing', title: 'Too certain to grow', picture: PICTURE });
+
+    expect(sizeOf(card)).toEqual({ width: 1200, height: 630 });
+  });
+
+  it('draws the post’s picture on its card', async () => {
+    const withoutPicture = await renderShareCard({ section: 'writing', title: 'Too certain to grow' });
+
+    const withPicture = await renderShareCard({ section: 'writing', title: 'Too certain to grow', picture: PICTURE });
+
+    expect(withPicture).not.toEqual(withoutPicture);
   });
 });
 
