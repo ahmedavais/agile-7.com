@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { pictureTitleSize, pngFrom, renderShareCard, shareCardAlt, shareCardPath, titleSize } from './share-card';
+import { pictureTitleSize, shareCardOf, pngFrom, renderShareCard, shareCardAlt, shareCardPath, shareCardVersion, titleSize, versionedShareCardPath } from './share-card';
 
 const PICTURE = 'src/content/writing/images/too-certain-to-grow-picture.jpg';
 
@@ -8,6 +8,40 @@ describe('shareCardPath', () => {
     const path = shareCardPath('writing', 'the-ai-productivity-trap');
 
     expect(path).toBe('/share/writing/the-ai-productivity-trap.png');
+  });
+});
+
+describe('shareCardOf', () => {
+  it('finds an illustrated entry’s picture next to the entry', () => {
+    const card = shareCardOf('writing', { title: 'Too certain to grow', picture: { src: './images/too-certain-to-grow-picture.jpg' } });
+
+    expect(card).toEqual({ section: 'writing', title: 'Too certain to grow', picture: 'src/content/writing/./images/too-certain-to-grow-picture.jpg' });
+  });
+
+  it('leaves the picture off an entry without one', () => {
+    const card = shareCardOf('work', { title: 'Backcasting to 2035' });
+
+    expect(card).toEqual({ section: 'work', title: 'Backcasting to 2035', picture: undefined });
+  });
+});
+
+describe('shareCardVersion', () => {
+  it('changes when the drawn card changes, so a site that cached the old card fetches the new one', () => {
+    const version = shareCardVersion(new Uint8Array([1, 2, 3]));
+
+    const redrawnVersion = shareCardVersion(new Uint8Array([1, 2, 4]));
+
+    expect(version).not.toBe(redrawnVersion);
+  });
+});
+
+describe('versionedShareCardPath', () => {
+  it('points at the card under its section and slug, versioned by how it’s drawn', async () => {
+    const card = { section: 'writing' as const, title: 'Too certain to grow', picture: PICTURE };
+
+    const path = await versionedShareCardPath(card, 'too-certain-to-grow');
+
+    expect(path).toBe(`/share/writing/too-certain-to-grow.png?v=${shareCardVersion(await renderShareCard(card))}`);
   });
 });
 
