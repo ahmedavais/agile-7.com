@@ -34,7 +34,7 @@ const panels = trends.map((trend) => {
     <span class="chart-title">{title}</span>
     <span class="chart-note">{note}</span>
   </figcaption>
-  <ul aria-hidden="true">
+  <ul class="panel" aria-hidden="true">
     {panels.map((panel) => (
       <li>
         <span class="trend-label">{panel.label}</span>

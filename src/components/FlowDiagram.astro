@@ -1,7 +1,10 @@
 ---
+import ArrowRight from '../assets/icons/arrow-right.svg';
+
 interface Step {
   label: string;
   detail: string;
+  highlight?: boolean;
 }
 
 interface Props {
@@ -12,11 +15,15 @@ interface Props {
 const { title, steps } = Astro.props;
 ---
 
-<figure class="flow-diagram">
-  <ol aria-label={title}>
-    {steps.map((step) => (
-      <li>
-        <span class="flow-label">{step.label}</span>
+<figure class="chart flow-diagram">
+  <figcaption><span class="chart-title">{title}</span></figcaption>
+  <ol class="panel">
+    {steps.map((step, index) => (
+      <li class:list={{ highlight: step.highlight }}>
+        <span class="flow-label outlined">
+          {index > 0 && <ArrowRight class="arrow" aria-hidden="true" />}
+          {step.label}
+        </span>
         <span class="flow-detail">{step.detail}</span>
       </li>
     ))}

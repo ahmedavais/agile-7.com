@@ -24,14 +24,14 @@ const { zero, bars } = barLayout(rows.map((row) => row.value));
     <span class="chart-title">{title}</span>
     <span class="chart-note">{note}</span>
   </figcaption>
-  <ul>
+  <ul class="panel">
     {rows.map((row, index) => (
       <li class:list={{ highlight: row.highlight }}>
         <span class="bar-label">{row.label}</span>
-        <span class="bar-track" aria-hidden="true">
-          <span class="bar" style={`left: ${bars.at(index)?.start}%; width: ${bars.at(index)?.length}%`} />
+        <span class="bar-track">
+          {row.value !== 0 && <span class:list={['bar', 'outlined', row.value > 0 ? 'bar-right' : 'bar-left']} style={`left: ${bars.at(index)?.start}%; width: ${bars.at(index)?.length}%`} />}
+          <span class="bar-value" style={`left: ${bars.at(index)?.numberAt}%`}>{row.shown}</span>
         </span>
-        <span class="bar-value">{row.shown}</span>
       </li>
     ))}
   </ul>
