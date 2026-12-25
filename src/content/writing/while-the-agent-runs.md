@@ -1,7 +1,7 @@
 ---
 title: While the agent runs
 summary: I believe in finishing one thing first. But instead of watching the agent spin and burn tokens, I tend to default to another task.
-date: 2026-12-26
+date: 2026-12-25
 ---
 
 I believe in finishing one thing first. But instead of watching the agent spin and burn tokens, I tend to default to another task. I don't feel like just waiting and watching the paint dry. And I want to be useful during that agentic run.
