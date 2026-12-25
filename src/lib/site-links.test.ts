@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { internalLinksIn, redirectRules, redirectTargets, resolvesIn } from './site-links';
+import { internalLinksIn, pagesLinkedOn, redirectRules, redirectTargets, resolvesIn } from './site-links';
 
 const built = new Set(['index.html', 'about.html', 'writing/the-power-of-inquiry.html', 'favicon.svg', '_astro/client.js']);
 
@@ -14,6 +14,26 @@ describe('internalLinksIn', () => {
     const html = '<a href="https://x.test">x</a><a href="//cdn.test/a.js">a</a><a href="mailto:a@b.test">m</a><a href="tel:1">t</a><a href="#top">top</a>';
 
     expect(internalLinksIn(html)).toEqual([]);
+  });
+});
+
+describe('pagesLinkedOn', () => {
+  it('finds the pages a page links to on another site', () => {
+    const html = '<a href="https://x.test/p/one">one</a><a href="https://x.test/p/two">two</a>';
+
+    expect(pagesLinkedOn('x.test', html)).toEqual(['https://x.test/p/one', 'https://x.test/p/two']);
+  });
+
+  it('leaves out links to any other site and links that stay on this one', () => {
+    const html = '<a href="https://other.test/p/one">o</a><a href="https://x.test.other.test/">o</a><a href="/about">a</a><a href="mailto:a@x.test">m</a><a href="#top">t</a>';
+
+    expect(pagesLinkedOn('x.test', html)).toEqual([]);
+  });
+
+  it('names a page without its query or anchor, and the home page with its slash', () => {
+    const html = '<a href="https://x.test/p/one?ref=a&#38;b=c#top">one</a><a href="https://x.test">home</a>';
+
+    expect(pagesLinkedOn('x.test', html)).toEqual(['https://x.test/p/one', 'https://x.test/']);
   });
 });
 

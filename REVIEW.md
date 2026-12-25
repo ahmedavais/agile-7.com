@@ -14,7 +14,7 @@ What the adversarial review needs beyond `AGENTS.md`. Built on 2026-12-21 from t
   company no single one of them does. Judge the page as a whole, in one finding that lists the details together
 - A check that goes quiet. A sensor that counts elements but not their values, or finds nothing when a class is renamed
   and passes. A post that links to an ahmedavais.com page missing from `OWNED_PLACES` in
-  `sensors/live/production.test.ts`, so the production watch never notices the link break
+  `sensors/owned-places.ts`, so the production watch never notices the link break
 - A reader who gets less. Alt text that doesn't say what the picture shows, a chart value screen readers never hear, or
   a label that is too small or points the wrong way at 375px
 

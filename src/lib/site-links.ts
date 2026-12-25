@@ -1,8 +1,12 @@
 const LINK_ATTRIBUTE = /\b(?:href|src)="([^"]+)"/g;
 const LEAVES_THE_SITE = /^(?:[a-z]+:|\/\/|#)/i;
 
+function linksIn(html: string): string[] {
+  return [...html.matchAll(LINK_ATTRIBUTE)].map((match) => match[1]);
+}
+
 export function internalLinksIn(html: string): string[] {
-  return [...html.matchAll(LINK_ATTRIBUTE)].map((match) => match[1]).filter((link) => !LEAVES_THE_SITE.test(link));
+  return linksIn(html).filter((link) => !LEAVES_THE_SITE.test(link));
 }
 
 export function resolvesIn(link: string, builtFiles: Set<string>): boolean {
@@ -29,4 +33,12 @@ export function redirectRules(redirects: string): RedirectRule[] {
 
 export function redirectTargets(redirects: string): string[] {
   return redirectRules(redirects).map((rule) => rule.to);
+}
+
+export function pagesLinkedOn(host: string, html: string): string[] {
+  return linksIn(html)
+    .filter((link) => URL.canParse(link))
+    .map((link) => new URL(link))
+    .filter((address) => address.host === host)
+    .map(({ origin, pathname }) => `${origin}${pathname}`);
 }
