@@ -2,6 +2,9 @@
 title: While the agent runs
 summary: I believe in finishing one thing first. But instead of watching the agent spin and burn tokens, I tend to default to another task.
 date: 2026-12-25
+picture:
+  src: ./images/while-the-agent-runs-picture.jpg
+  alt: 'Ink drawing of a giant wooden ring machine hung with glowing blue lamps, with a brass horn on top blaring at nobody. Inside, one person sits bent over a page while another, on a ladder, lunges for a blue light.'
 ---
 
 I believe in finishing one thing first. But instead of watching the agent spin and burn tokens, I tend to default to another task. I don't feel like just waiting and watching the paint dry. And I want to be useful during that agentic run.
@@ -14,7 +17,7 @@ I've tried using the `say` command to alert me when an agent is done. It felt li
 
 I'm conditioned to look at alerts, notices, blue dots, and that may not be healthy, because it means that I'm context switching a lot. AI makes it easier to context switch, which might mean that even though I'm running multiple sessions and agents in parallel, I'm never going deep in the zone.
 
-![Ink drawing of a giant wooden ring machine hung with glowing blue lamps, with a brass horn on top blaring at nobody. Inside, one person sits bent over a page while another, on a ladder, lunges for a blue light.](./images/while-the-agent-runs.png)
+![Ink drawing of a giant wooden ring machine hung with glowing blue lamps, with a brass horn on top blaring at nobody. Inside, one person sits bent over a page while another, on a ladder, lunges for a blue light.](./images/while-the-agent-runs-picture.jpg)
 
 In the past, I would know I was in the zone when a few hours had passed and I didn't even realize time had flown by. Actually, I had to put on a Pomodoro to remind me to take breaks. And the same with mob programming or ensemble work: if we were not disciplined, two or three hours would fly by, because we were having fun. And mob timers and Pomodoro had to be enforced.
 
