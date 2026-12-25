@@ -9,9 +9,9 @@ interface Props {
 export const getStaticPaths = (async () => {
   const posts = await getCollection('writing');
   const stories = await getCollection('work');
-  const cardFor = (section: ShareCard['section'], entry: { id: string; data: { title: string } }) => ({
+  const cardFor = (section: ShareCard['section'], entry: { id: string; data: { title: string; picture?: string } }) => ({
     params: { section, slug: entry.id },
-    props: { card: { section, title: entry.data.title } },
+    props: { card: { section, title: entry.data.title, picture: entry.data.picture && `src/content/${section}/${entry.data.picture}` } },
   });
   return [...posts.map((post) => cardFor('writing', post)), ...stories.map((story) => cardFor('work', story))];
 }) satisfies GetStaticPaths;
