@@ -60,7 +60,7 @@ function pictureCardLayout({ section, title }: ShareCard, mark: string, picture:
     box({ position: 'absolute', top: 0, left: 0, width: WIDTH, height: HEIGHT, boxSizing: 'border-box', flexDirection: 'column', padding: '64px 80px' }, [
       wordmark(mark),
       sectionLabel(section),
-      box({ marginTop: 12, width: 400, flexGrow: 1, fontFamily: 'Newsreader', fontSize: 56, lineHeight: 1.08, letterSpacing: '-0.01em' }, title),
+      box({ marginTop: 12, width: 400, flexGrow: 1, fontFamily: 'Newsreader', fontSize: pictureTitleSize(title), lineHeight: 1.08, letterSpacing: '-0.01em' }, title),
       box({ width: 120, borderTop: `5px solid ${COLORS.brandTeal}` }, ''),
       box({ marginTop: 20, flexDirection: 'column', gap: 4, fontSize: 24, color: COLORS.muted }, [
         box({ fontWeight: 600, color: COLORS.text }, 'Ahmed Avais'),
@@ -110,4 +110,8 @@ async function cardFonts(): Promise<Font[]> {
 
 export function titleSize(title: string): number {
   return title.length <= LONGEST_LARGE_TITLE ? 84 : 64;
+}
+
+export function pictureTitleSize(title: string): number {
+  return title.length <= LONGEST_LARGE_TITLE ? 56 : 40;
 }
