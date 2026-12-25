@@ -3,17 +3,9 @@ import { join } from 'node:path';
 import { assert, describe, expect, it } from 'vitest';
 import { analyticsTokenIn, isAcceptedReport, isSitePage, pagesInSitemap, visitReport } from '../../src/lib/live-checks';
 import { redirectRules } from '../../src/lib/site-links';
+import { OWNED_PLACES } from '../owned-places';
 
 const SITE = process.env.SITE_URL ?? 'https://agile-7.com';
-const OWNED_PLACES = [
-  'https://ahmedavais.com/',
-  'https://ahmedavais.com/p/team-shape',
-  'https://ahmedavais.com/p/stop-starting',
-  'https://ahmedavais.com/p/chance-of-done',
-  'https://ahmedavais.com/p/trust-has-neighbors',
-  'https://ahmedavais.com/p/nobody-asked-for-this-change',
-  'https://ahmedavais.com/p/teams-in-motion',
-];
 const WATCH_VISIT = `${SITE}/watch-production`;
 const PATIENCE_MS = 15_000;
 const WITHOUT_FOLLOWING: RequestInit = { redirect: 'manual' };
