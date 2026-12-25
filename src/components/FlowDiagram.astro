@@ -21,7 +21,7 @@ const { title, titleHidden, steps } = Astro.props;
   <ol class="panel">
     {steps.map((step, index) => (
       <li class:list={{ highlight: step.highlight }}>
-        <span class="flow-label outlined">
+        <span class="flow-label box">
           {index > 0 && <ArrowRight class="arrow" aria-hidden="true" />}
           {step.label}
         </span>

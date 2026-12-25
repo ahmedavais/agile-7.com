@@ -11,6 +11,7 @@
   --color-line: #B8AF9E;
   --color-panel: #E8E2D6;
   --color-bar: #A7A197;
+  --color-box: #BDB5A6;
   --color-writing: #277773;
   --color-toys: #C2410C;
   --color-petals: #43C1BB;
@@ -96,6 +97,7 @@
     --color-line: #5C564E;
     --color-panel: #2F2C27;
     --color-bar: #79736A;
+    --color-box: #5C564E;
     --color-writing: #43C1BB;
     --color-toys: #FF8A4C;
     --color-petals: #43C1BB;

@@ -90,8 +90,8 @@ code, pre { font-family: var(--font-code); font-size: 0.85em; }
 .chart-title { font: var(--weight-medium) var(--size-lead) / var(--leading-snug) var(--font-reading); text-wrap: balance; }
 .chart-note, .chart-source { margin: 0; color: var(--color-stone); font-size: var(--size-caption); }
 .panel { margin: 0; padding: var(--space-4); border-radius: var(--radius-small); background: var(--color-panel); list-style: none; }
-.outlined { border: var(--stroke-diagram) solid var(--color-ink); border-radius: var(--radius-small); }
-.highlight .outlined, .highlight.outlined { border-color: var(--accent); background: var(--accent); color: var(--color-on-accent); }
+.box { border-radius: var(--radius-small); background: var(--color-box); }
+.highlight .box, .highlight.box { background: var(--accent); color: var(--color-on-accent); }
 .arrow { width: var(--space-4); height: var(--space-4); stroke: var(--color-ink); stroke-width: 3; }
 .onward { display: inline-flex; align-items: center; gap: var(--space-1); }
 .onward .arrow { flex: none; stroke: currentColor; stroke-width: 2.5; }
@@ -128,8 +128,7 @@ code, pre { font-family: var(--font-code); font-size: 0.85em; }
 .spectrum ol { grid-area: options; display: grid; gap: var(--space-3); margin: 0; padding: 0; list-style: none; }
 .spectrum li { display: grid; align-content: start; gap: var(--space-1); padding: var(--space-3); }
 .spectrum-name { font-weight: var(--weight-semibold); }
-.spectrum-point { color: var(--color-stone); font-size: var(--size-caption); }
-.highlight .spectrum-point { color: inherit; }
+.spectrum-point { font-size: var(--size-caption); }
 .spectrum-from, .spectrum-to { display: flex; align-items: center; gap: var(--space-2); margin: 0; }
 .spectrum-from { grid-area: from; }
 .spectrum-to { grid-area: to; }

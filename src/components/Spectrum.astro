@@ -24,7 +24,7 @@ const { title, source, options, from, to } = Astro.props;
     <p class="spectrum-from"><ArrowRight class="arrow" aria-hidden="true" />{from}</p>
     <ol>
       {options.map((option) => (
-        <li class:list={['outlined', { highlight: option.highlight }]}>
+        <li class:list={['box', { highlight: option.highlight }]}>
           <span class="spectrum-name">{option.name}</span>
           {option.points.map((point) => <span class="spectrum-point">{point}</span>)}
         </li>
