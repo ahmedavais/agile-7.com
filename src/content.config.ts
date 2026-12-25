@@ -9,7 +9,7 @@ const writing = defineCollection({
     summary: z.string(),
     date: z.coerce.date(),
     canonical: z.url().optional(),
-    picture: z.string().optional(),
+    picture: z.object({ src: z.string(), alt: z.string() }).optional(),
   }),
 });
 
