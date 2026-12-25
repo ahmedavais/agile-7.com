@@ -9,14 +9,15 @@ interface Step {
 
 interface Props {
   title: string;
+  titleHidden?: boolean;
   steps: Step[];
 }
 
-const { title, steps } = Astro.props;
+const { title, titleHidden, steps } = Astro.props;
 ---
 
 <figure class="chart flow-diagram">
-  <figcaption><span class="chart-title">{title}</span></figcaption>
+  <figcaption class:list={{ 'sr-only': titleHidden }}><span class="chart-title">{title}</span></figcaption>
   <ol class="panel">
     {steps.map((step, index) => (
       <li class:list={{ highlight: step.highlight }}>

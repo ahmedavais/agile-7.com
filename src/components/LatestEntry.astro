@@ -1,5 +1,6 @@
 ---
 import PublishedOn from './PublishedOn.astro';
+import ArrowRight from '../assets/icons/arrow-right.svg';
 
 interface Props {
   label: string;
@@ -22,5 +23,5 @@ const headingId = `${label.replace(/\s+/g, '-')}-heading`;
   </a>
   {date && <PublishedOn date={date} />}
   <p>{summary}</p>
-  <a class="more" href={allHref}>{allLabel}</a>
+  <a class="more onward" href={allHref}>{allLabel} <ArrowRight class="arrow" aria-hidden="true" /></a>
 </section>

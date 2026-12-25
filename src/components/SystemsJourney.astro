@@ -4,8 +4,8 @@ import FlowDiagram from './FlowDiagram.astro';
 const steps = [
   { label: 'machines', detail: 'networks, infrastructure' },
   { label: 'teams', detail: 'XP, coaching, HSD' },
-  { label: 'teams + AI', detail: 'specs, harness, safety net' },
+  { label: 'teams + AI', detail: 'specs, harness, safety net', highlight: true },
 ];
 ---
 
-<FlowDiagram title="From machines to teams to teams working with AI" steps={steps} />
+<FlowDiagram title="From machines to teams to teams working with AI" titleHidden steps={steps} />
