@@ -8,6 +8,7 @@ type Section = 'writing' | 'work';
 export interface ShareCard {
   section: Section;
   title: string;
+  picture?: string;
 }
 
 const require = createRequire(import.meta.url);
@@ -15,14 +16,15 @@ const LONGEST_LARGE_TITLE = 60;
 const WIDTH = 1200;
 const HEIGHT = 630;
 const TEXT_ALREADY_DRAWN_AS_PATHS = { font: { loadSystemFonts: false } };
-const COLORS = { background: '#fbfaf7', text: '#1f1d1a', muted: '#57524a', accent: '#277773', brandTeal: '#43c1bb' };
+const COLORS = { background: '#fbfaf7', text: '#1f1d1a', muted: '#57524a', accent: '#277773', brandTeal: '#43c1bb', backgroundClear: 'rgba(251, 250, 247, 0)' };
+const PICTURE = { width: 840, height: 473, sideFade: 160, topFade: 120 };
 
 export function shareCardPath(section: Section, slug: string): string {
   return `/share/${section}/${slug}.png`;
 }
 
 export async function renderShareCard(card: ShareCard): Promise<Uint8Array<ArrayBuffer>> {
-  const svg = await satori(cardLayout(card, await brandMark()), { width: WIDTH, height: HEIGHT, fonts: await cardFonts() });
+  const svg = await satori(cardLayout(card, await brandMark(), await pictureData(card.picture)), { width: WIDTH, height: HEIGHT, fonts: await cardFonts() });
   return pngFrom(svg);
 }
 
@@ -34,19 +36,61 @@ function box(style: Record<string, string | number>, children: unknown) {
   return { type: 'div', props: { style: { display: 'flex', ...style }, children } };
 }
 
-function cardLayout({ section, title }: ShareCard, mark: string) {
-  return box({ width: WIDTH, height: HEIGHT, boxSizing: 'border-box', flexDirection: 'column', padding: '64px 80px', background: COLORS.background, color: COLORS.text, fontFamily: 'Inter' }, [
-    box({ alignItems: 'center', gap: 16 }, [
-      { type: 'img', props: { src: mark, width: 44, height: 44 } },
-      box({ fontFamily: 'IBM Plex Mono', fontWeight: 500, fontSize: 28, color: COLORS.accent }, 'agile-7'),
-    ]),
-    box({ marginTop: 56, fontFamily: 'IBM Plex Mono', fontWeight: 500, fontSize: 24, color: COLORS.muted }, section),
+function cardLayout(card: ShareCard, mark: string, picture: string | undefined) {
+  return picture ? pictureCardLayout(card, mark, picture) : textCardLayout(card, mark);
+}
+
+function textCardLayout({ section, title }: ShareCard, mark: string) {
+  return box({ ...cardFrame(), flexDirection: 'column', padding: '64px 80px' }, [
+    wordmark(mark),
+    sectionLabel(section),
     box({ marginTop: 12, flexGrow: 1, fontFamily: 'Newsreader', fontSize: titleSize(title), lineHeight: 1.08, letterSpacing: '-0.01em' }, title),
     box({ justifyContent: 'space-between', borderTop: `5px solid ${COLORS.brandTeal}`, paddingTop: 24, fontSize: 24, color: COLORS.muted }, [
       box({ fontWeight: 600, color: COLORS.text }, 'Ahmed Avais'),
       box({}, 'agile-7.com'),
     ]),
   ]);
+}
+
+function pictureCardLayout({ section, title }: ShareCard, mark: string, picture: string) {
+  return box({ ...cardFrame(), position: 'relative' }, [
+    { type: 'img', props: { src: picture, width: PICTURE.width, height: PICTURE.height, style: { position: 'absolute', right: 0, bottom: 0 } } },
+    pictureFade({ right: PICTURE.width - PICTURE.sideFade, width: PICTURE.sideFade, height: PICTURE.height }, 'to right'),
+    pictureFade({ bottom: PICTURE.height - PICTURE.topFade, width: PICTURE.width, height: PICTURE.topFade }, 'to bottom'),
+    box({ position: 'absolute', top: 0, left: 0, width: WIDTH, height: HEIGHT, boxSizing: 'border-box', flexDirection: 'column', padding: '64px 80px' }, [
+      wordmark(mark),
+      sectionLabel(section),
+      box({ marginTop: 12, width: 400, flexGrow: 1, fontFamily: 'Newsreader', fontSize: 56, lineHeight: 1.08, letterSpacing: '-0.01em' }, title),
+      box({ width: 120, borderTop: `5px solid ${COLORS.brandTeal}` }, ''),
+      box({ marginTop: 20, flexDirection: 'column', gap: 4, fontSize: 24, color: COLORS.muted }, [
+        box({ fontWeight: 600, color: COLORS.text }, 'Ahmed Avais'),
+        box({}, 'agile-7.com'),
+      ]),
+    ]),
+  ]);
+}
+
+function pictureFade(place: Record<string, number>, direction: string) {
+  return box({ position: 'absolute', right: 0, bottom: 0, ...place, backgroundImage: `linear-gradient(${direction}, ${COLORS.background}, ${COLORS.backgroundClear})` }, '');
+}
+
+function cardFrame() {
+  return { width: WIDTH, height: HEIGHT, boxSizing: 'border-box', background: COLORS.background, color: COLORS.text, fontFamily: 'Inter' };
+}
+
+function wordmark(mark: string) {
+  return box({ alignItems: 'center', gap: 16 }, [
+    { type: 'img', props: { src: mark, width: 44, height: 44 } },
+    box({ fontFamily: 'IBM Plex Mono', fontWeight: 500, fontSize: 28, color: COLORS.accent }, 'agile-7'),
+  ]);
+}
+
+function sectionLabel(section: Section) {
+  return box({ marginTop: 56, fontFamily: 'IBM Plex Mono', fontWeight: 500, fontSize: 24, color: COLORS.muted }, section);
+}
+
+async function pictureData(path: string | undefined): Promise<string | undefined> {
+  return path && `data:image/jpeg;base64,${(await readFile(path)).toString('base64')}`;
 }
 
 async function brandMark(): Promise<string> {
