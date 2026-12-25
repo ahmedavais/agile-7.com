@@ -24,6 +24,12 @@ describe('pagesLinkedOn', () => {
     expect(pagesLinkedOn('x.test', html)).toEqual(['https://x.test/p/one', 'https://x.test/p/two']);
   });
 
+  it('finds links to the site under www or any other subdomain', () => {
+    const html = '<a href="https://www.x.test/p/one">one</a><a href="https://lab.x.test/">lab</a><a href="https://notx.test/">no</a>';
+
+    expect(pagesLinkedOn('x.test', html)).toEqual(['https://www.x.test/p/one', 'https://lab.x.test/']);
+  });
+
   it('leaves out links to any other site and links that stay on this one', () => {
     const html = '<a href="https://other.test/p/one">o</a><a href="https://x.test.other.test/">o</a><a href="/about">a</a><a href="mailto:a@x.test">m</a><a href="#top">t</a>';
 

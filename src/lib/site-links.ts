@@ -35,10 +35,10 @@ export function redirectTargets(redirects: string): string[] {
   return redirectRules(redirects).map((rule) => rule.to);
 }
 
-export function pagesLinkedOn(host: string, html: string): string[] {
+export function pagesLinkedOn(site: string, html: string): string[] {
   return linksIn(html)
     .filter((link) => URL.canParse(link))
     .map((link) => new URL(link))
-    .filter((address) => address.host === host)
+    .filter(({ host }) => host === site || host.endsWith(`.${site}`))
     .map(({ origin, pathname }) => `${origin}${pathname}`);
 }
