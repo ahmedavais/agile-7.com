@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { pictureTitleSize, pngFrom, renderShareCard, shareCardPath, titleSize } from './share-card';
+import { pictureTitleSize, pngFrom, renderShareCard, shareCardAlt, shareCardPath, titleSize } from './share-card';
 
 const PICTURE = 'src/content/writing/images/too-certain-to-grow-picture.jpg';
 
@@ -73,5 +73,19 @@ describe('pictureTitleSize', () => {
     const size = pictureTitleSize('What a long title about teams, agents and the work in between would look like');
 
     expect(size).toBe(40);
+  });
+});
+
+describe('shareCardAlt', () => {
+  it('names the title and author on a card without a picture', () => {
+    const alt = shareCardAlt('Pattern Spotting Super Powers');
+
+    expect(alt).toBe('Pattern Spotting Super Powers, by Ahmed Avais on agile-7.com');
+  });
+
+  it('describes the picture on a card that shows one', () => {
+    const alt = shareCardAlt('Too certain to grow', 'A person steps off a big wooden wheel onto blue stepping stones.');
+
+    expect(alt).toBe('Too certain to grow, by Ahmed Avais on agile-7.com. A person steps off a big wooden wheel onto blue stepping stones.');
   });
 });

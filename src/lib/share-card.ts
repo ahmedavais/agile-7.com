@@ -115,3 +115,8 @@ export function titleSize(title: string): number {
 export function pictureTitleSize(title: string): number {
   return title.length <= LONGEST_LARGE_TITLE ? 56 : 40;
 }
+
+export function shareCardAlt(title: string, pictureAlt?: string): string {
+  const byline = `${title}, by Ahmed Avais on agile-7.com`;
+  return pictureAlt ? `${byline}. ${pictureAlt}` : byline;
+}
