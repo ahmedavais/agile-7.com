@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { pngFrom, renderShareCard, shareCardPath, titleSize } from './share-card';
+import { pictureTitleSize, pngFrom, renderShareCard, shareCardPath, titleSize } from './share-card';
 
 const PICTURE = 'src/content/writing/images/too-certain-to-grow-picture.jpg';
 
@@ -59,5 +59,19 @@ describe('titleSize', () => {
     const size = titleSize('What a long title about teams, agents and the work in between would look like');
 
     expect(size).toBe(64);
+  });
+});
+
+describe('pictureTitleSize', () => {
+  it('sets a title that fits in four lines large beside the picture', () => {
+    const size = pictureTitleSize('Beginning and Ending with Gratitude, Part 2');
+
+    expect(size).toBe(56);
+  });
+
+  it('sets a title past four lines smaller so it stays above the byline', () => {
+    const size = pictureTitleSize('What a long title about teams, agents and the work in between would look like');
+
+    expect(size).toBe(40);
   });
 });
