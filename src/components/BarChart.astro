@@ -29,7 +29,7 @@ const { zero, bars } = barLayout(rows.map((row) => row.value));
       <li class:list={{ highlight: row.highlight }}>
         <span class="bar-label">{row.label}</span>
         <span class="bar-track">
-          {row.value !== 0 && <span class:list={['bar', 'outlined', row.value > 0 ? 'bar-right' : 'bar-left']} style={`left: ${bars.at(index)?.start}%; width: ${bars.at(index)?.length}%`} />}
+          {row.value !== 0 && <span class:list={['bar', row.value > 0 ? 'bar-right' : 'bar-left']} style={`left: ${bars.at(index)?.start}%; width: ${bars.at(index)?.length}%`} />}
           <span class="bar-value" style={`left: ${bars.at(index)?.numberAt}%`}>{row.shown}</span>
         </span>
       </li>
