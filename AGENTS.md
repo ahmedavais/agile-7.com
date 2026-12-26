@@ -68,9 +68,7 @@ agile-7.com shows engineering leaders what Ahmed has done and can do: build heal
 
 ## Brand
 
-Follow ~/brand/DESIGN.md for all visual and written output. Use the values in
-~/brand/tokens/ and never hard-code colors, fonts or sizes. Write in the voice
-described in ~/Documents/Development/dynamicalchange/docs/brand.md.
+Follow the design rules in `~/brand/DESIGN.md`. `~/brand` is a link on Ahmed's Mac to `brand/` in the dynamicalchange repo, so code here never reads from it. Colors, fonts and sizes come from `src/styles/tokens.css`, this repo's copy (see Layout), with one exception: a drawing of a real thing keeps that thing's colors, like the sticky notes in Backcasting to 2035.
 
 ## Writing
 
