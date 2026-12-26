@@ -4,13 +4,11 @@ import newsreader from '../assets/fonts/newsreader-latin-400-normal.woff2?url';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import { publicPath } from '../lib/public-path';
+import { SITE_CARD, versionedShareCardPath } from '../lib/share-card';
 import '../styles/tokens.css';
 import '../styles/global.css';
 
-const SITE_SHARE_IMAGE = {
-  path: '/share-image.png',
-  alt: 'agile-7: Ahmed Avais on learning how systems behave, from machines to teams to teams working with AI',
-};
+const SITE_CARD_ALT = 'agile-7: Ahmed Avais on learning how systems behave, from machines to teams to teams working with AI';
 
 interface Props {
   title: string;
@@ -19,10 +17,11 @@ interface Props {
   shareImage?: { path: string; alt: string };
 }
 
-const { title, canonical: firstPublishedAt, shareImage = SITE_SHARE_IMAGE, description = 'Ahmed Avais helps engineering leaders build healthy teams, make change stick and lead well in complex systems.' } = Astro.props;
+const { title, canonical: firstPublishedAt, description = 'Ahmed Avais helps engineering leaders build healthy teams, make change stick and lead well in complex systems.' } = Astro.props;
 const fullTitle = `${title} · Agile 7`;
 const pageUrl = new URL(publicPath(Astro.url.pathname), Astro.site);
 const canonical = firstPublishedAt ?? pageUrl;
+const shareImage = Astro.props.shareImage ?? { path: await versionedShareCardPath(SITE_CARD, 'site'), alt: SITE_CARD_ALT };
 ---
 
 <!doctype html>
