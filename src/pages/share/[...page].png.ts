@@ -1,6 +1,6 @@
 import type { APIRoute, GetStaticPaths } from 'astro';
 import { getCollection } from 'astro:content';
-import { renderShareCard, shareCardOf, type CardEntry, type ShareCard } from '../../../lib/share-card';
+import { renderShareCard, shareCardOf, SITE_CARD, type ShareCard } from '../../lib/share-card';
 
 interface Props {
   card: ShareCard;
@@ -9,11 +9,11 @@ interface Props {
 export const getStaticPaths = (async () => {
   const posts = await getCollection('writing');
   const stories = await getCollection('work');
-  const cardFor = (section: ShareCard['section'], entry: { id: string; data: CardEntry }) => ({
-    params: { section, slug: entry.id },
-    props: { card: shareCardOf(section, entry.data) },
-  });
-  return [...posts.map((post) => cardFor('writing', post)), ...stories.map((story) => cardFor('work', story))];
+  return [
+    ...posts.map((post) => ({ params: { page: `writing/${post.id}` }, props: { card: shareCardOf('writing', post.data) } })),
+    ...stories.map((story) => ({ params: { page: `work/${story.id}` }, props: { card: shareCardOf('work', story.data) } })),
+    { params: { page: 'site' }, props: { card: SITE_CARD } },
+  ];
 }) satisfies GetStaticPaths;
 
 export const GET: APIRoute<Props> = async ({ props }) =>

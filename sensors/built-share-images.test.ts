@@ -5,26 +5,25 @@ import { shareImageOf } from '../src/lib/page-meta';
 import { shareCardPath, shareCardVersion } from '../src/lib/share-card';
 
 const DIST = join(import.meta.dirname, '..', 'dist');
-const SECTIONS = ['writing', 'work'] as const;
+const ENTRY = /^(writing|work)\//;
 
-const entries = SECTIONS.flatMap((section) => {
-  const directory = join(DIST, section);
-  return existsSync(directory)
-    ? readdirSync(directory).filter((file) => file.endsWith('.html')).map((file) => ({ section, slug: file.replace(/\.html$/, '') }))
-    : [];
-});
+const pages = existsSync(DIST)
+  ? readdirSync(DIST, { recursive: true, encoding: 'utf8' }).filter((file) => file.endsWith('.html')).map((file) => file.replace(/\.html$/, ''))
+  : [];
 
-function pointsAtBuiltCard(image: URL, card: string): boolean {
-  const built = join(DIST, card);
-  return image.pathname === card && existsSync(built) && image.searchParams.get('v') === shareCardVersion(readFileSync(built));
+function cardOf(page: string): string {
+  return shareCardPath(ENTRY.test(page) ? page : 'site');
 }
 
-it('gives every post and case study its own link-preview card, versioned so a site that cached an old card fetches the new one', () => {
-  const missing = entries
-    .map(({ section, slug }) => ({ page: `${section}/${slug}`, card: shareCardPath(section, slug), html: readFileSync(join(DIST, section, `${slug}.html`), 'utf8') }))
-    .filter(({ card, html }) => !pointsAtBuiltCard(new URL(shareImageOf(html) ?? '/', 'https://agile-7.com'), card))
-    .map(({ page, card }) => `${page} should point at ${card}, versioned by the built card`);
+function pointsAtBuiltCard(page: string): boolean {
+  const image = new URL(shareImageOf(readFileSync(join(DIST, `${page}.html`), 'utf8')) ?? '/', 'https://agile-7.com');
+  const built = join(DIST, cardOf(page));
+  return image.pathname === cardOf(page) && existsSync(built) && image.searchParams.get('v') === shareCardVersion(readFileSync(built));
+}
 
-  expect(entries.length).toBeGreaterThan(0);
+it('gives every post and case study its own link-preview card and every other page the site’s, versioned so a site that cached an old card fetches the new one', () => {
+  const missing = pages.filter((page) => !pointsAtBuiltCard(page)).map((page) => `${page} should point at ${cardOf(page)}, versioned by the built card`);
+
+  expect(pages.filter((page) => ENTRY.test(page)).length).toBeGreaterThan(0);
   expect(missing).toEqual([]);
 });

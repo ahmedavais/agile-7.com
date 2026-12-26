@@ -14,7 +14,7 @@ interface Props {
 
 const { story } = Astro.props;
 const { Content } = await render(story);
-const shareImage = { path: await versionedShareCardPath(shareCardOf('work', story.data), story.id), alt: shareCardAlt(story.data.title) };
+const shareImage = { path: await versionedShareCardPath(shareCardOf('work', story.data), `work/${story.id}`), alt: shareCardAlt(story.data.title) };
 ---
 
 <Base title={story.data.title} description={story.data.summary} shareImage={shareImage}>

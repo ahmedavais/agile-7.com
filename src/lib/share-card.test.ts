@@ -1,11 +1,12 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { pictureTitleSize, shareCardOf, pngFrom, renderShareCard, shareCardAlt, shareCardPath, shareCardVersion, titleSize, versionedShareCardPath } from './share-card';
+import { brandColor, brandSize, pictureTitleSize, shareCardOf, pngFrom, renderShareCard, shareCardAlt, shareCardPath, shareCardSvg, shareCardVersion, titleSize, versionedShareCardPath } from './share-card';
 
 const PICTURE = 'src/content/writing/images/too-certain-to-grow-picture.jpg';
 
 describe('shareCardPath', () => {
-  it('puts a post’s card under its section and slug', () => {
-    const path = shareCardPath('writing', 'the-ai-productivity-trap');
+  it('puts a page’s card under the page’s own path', () => {
+    const path = shareCardPath('writing/the-ai-productivity-trap');
 
     expect(path).toBe('/share/writing/the-ai-productivity-trap.png');
   });
@@ -15,13 +16,13 @@ describe('shareCardOf', () => {
   it('finds an illustrated entry’s picture next to the entry', () => {
     const card = shareCardOf('writing', { title: 'Too certain to grow', picture: { src: './images/too-certain-to-grow-picture.jpg' } });
 
-    expect(card).toEqual({ section: 'writing', title: 'Too certain to grow', picture: 'src/content/writing/./images/too-certain-to-grow-picture.jpg' });
+    expect(card).toEqual({ title: 'Too certain to grow', picture: 'src/content/writing/./images/too-certain-to-grow-picture.jpg' });
   });
 
   it('leaves the picture off an entry without one', () => {
     const card = shareCardOf('work', { title: 'Backcasting to 2035' });
 
-    expect(card).toEqual({ section: 'work', title: 'Backcasting to 2035', picture: undefined });
+    expect(card).toEqual({ title: 'Backcasting to 2035', picture: undefined });
   });
 });
 
@@ -36,12 +37,63 @@ describe('shareCardVersion', () => {
 });
 
 describe('versionedShareCardPath', () => {
-  it('points at the card under its section and slug, versioned by how it’s drawn', async () => {
-    const card = { section: 'writing' as const, title: 'Too certain to grow', picture: PICTURE };
+  it('points at the page’s card, versioned by how it’s drawn', async () => {
+    const card = { title: 'Too certain to grow', picture: PICTURE };
 
-    const path = await versionedShareCardPath(card, 'too-certain-to-grow');
+    const path = await versionedShareCardPath(card, 'writing/too-certain-to-grow');
 
     expect(path).toBe(`/share/writing/too-certain-to-grow.png?v=${shareCardVersion(await renderShareCard(card))}`);
+  });
+});
+
+describe('brandColor', () => {
+  it('takes the light value, because a card stays light in dark mode', () => {
+    const color = brandColor(':root { --color-ink: #1F1D1A; } @media (prefers-color-scheme: dark) { :root { --color-ink: #EEEAE2; } }', 'ink');
+
+    expect(color).toBe('#1F1D1A');
+  });
+
+  it('stops the build when the brand no longer has the color', () => {
+    expect(() => brandColor(':root {}', 'ink')).toThrow('tokens.css has no --color-ink');
+  });
+});
+
+describe('brandSize', () => {
+  it('turns a brand size into pixels', () => {
+    const size = brandSize('--size-poster: 5.5rem;', 'poster');
+
+    expect(size).toBe(88);
+  });
+
+  it('takes the largest of a size that grows with the window', () => {
+    const size = brandSize('--size-title: clamp(2rem, 7vw, 2.75rem);', 'title');
+
+    expect(size).toBe(44);
+  });
+});
+
+function drawingOf(file: string) {
+  return readFileSync(`src/assets/brand/${file}`).toString('base64');
+}
+
+describe('shareCardSvg', () => {
+  it('carries the row of strokes on a card without a picture', async () => {
+    const svg = await shareCardSvg({ title: 'Backcasting to 2035' });
+
+    expect(svg).toContain(drawingOf('motif-writing-light.svg'));
+  });
+
+  it('shows the post’s picture in place of the strokes', async () => {
+    const svg = await shareCardSvg({ title: 'Too certain to grow', picture: PICTURE });
+
+    expect(svg).toContain(readFileSync(PICTURE).toString('base64'));
+    expect(svg).not.toContain(drawingOf('motif-writing-light.svg'));
+  });
+
+  it('names the site on every card', async () => {
+    const cards = await Promise.all([shareCardSvg({ title: 'Backcasting to 2035' }), shareCardSvg({ title: 'Too certain to grow', picture: PICTURE })]);
+
+    expect(cards.filter((svg) => !svg.includes(drawingOf('wordmark-agile-7-light.svg')))).toEqual([]);
   });
 });
 
@@ -52,23 +104,15 @@ function sizeOf(png: Uint8Array) {
 
 describe('renderShareCard', () => {
   it('draws a link-preview card the size LinkedIn wants', async () => {
-    const card = await renderShareCard({ section: 'writing', title: 'The AI productivity trap' });
+    const card = await renderShareCard({ title: 'The AI productivity trap' });
 
     expect(sizeOf(card)).toEqual({ width: 1200, height: 630 });
   });
 
   it('keeps the size LinkedIn wants when the card carries the post’s picture', async () => {
-    const card = await renderShareCard({ section: 'writing', title: 'Too certain to grow', picture: PICTURE });
+    const card = await renderShareCard({ title: 'Too certain to grow', picture: PICTURE });
 
     expect(sizeOf(card)).toEqual({ width: 1200, height: 630 });
-  });
-
-  it('draws the post’s picture on its card', async () => {
-    const withoutPicture = await renderShareCard({ section: 'writing', title: 'Too certain to grow' });
-
-    const withPicture = await renderShareCard({ section: 'writing', title: 'Too certain to grow', picture: PICTURE });
-
-    expect(withPicture).not.toEqual(withoutPicture);
   });
 });
 
@@ -83,30 +127,30 @@ describe('pngFrom', () => {
 });
 
 describe('titleSize', () => {
-  it('sets a title that fits in three lines large', () => {
+  it('sets a title that fits in three lines at the brand’s largest size', () => {
     const size = titleSize('Beginning and Ending with Gratitude, Part 2');
 
-    expect(size).toBe(84);
+    expect(size).toBe('poster');
   });
 
-  it('sets a longer title smaller so the byline stays on the card', () => {
-    const size = titleSize('What a long title about teams, agents and the work in between would look like');
+  it('sets a longer title one size down, so it stays clear of the strokes', () => {
+    const size = titleSize('Learning how systems behave, from machines to teams to teams working with AI.');
 
-    expect(size).toBe(64);
+    expect(size).toBe('display');
   });
 });
 
 describe('pictureTitleSize', () => {
-  it('sets a title that fits in four lines large beside the picture', () => {
-    const size = pictureTitleSize('Beginning and Ending with Gratitude, Part 2');
+  it('sets a title that fits in three lines large beside the picture', () => {
+    const size = pictureTitleSize('Every bug teaches the system');
 
-    expect(size).toBe(56);
+    expect(size).toBe('display');
   });
 
-  it('sets a title past four lines smaller so it stays above the byline', () => {
-    const size = pictureTitleSize('What a long title about teams, agents and the work in between would look like');
+  it('sets a longer title smaller, so it stays off the people in the picture', () => {
+    const size = pictureTitleSize('Beginning and Ending with Gratitude, Part 2');
 
-    expect(size).toBe(40);
+    expect(size).toBe('title');
   });
 });
 
