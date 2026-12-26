@@ -1,6 +1,7 @@
 interface Bar {
   start: number;
   length: number;
+  numberAt: number;
 }
 
 export interface BarLayout {
@@ -16,7 +17,8 @@ export function barLayout(values: number[]): BarLayout {
   const zero = share(reachLeft);
   const barFor = (value: number): Bar => {
     const length = share(Math.abs(value));
-    return { start: value < 0 ? zero - length : zero, length };
+    const start = value < 0 ? zero - length : zero;
+    return { start, length, numberAt: value > 0 ? start + length : zero };
   };
   return { zero, bars: values.map(barFor) };
 }

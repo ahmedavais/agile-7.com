@@ -22,7 +22,7 @@ const [latestPost] = newestFirst(await getCollection('writing'));
       title={latestStory.data.title}
       summary={latestStory.data.summary}
       allHref="/work"
-      allLabel="all work →"
+      allLabel="all work"
     />
   )}
 
@@ -34,7 +34,7 @@ const [latestPost] = newestFirst(await getCollection('writing'));
       summary={latestPost.data.summary}
       date={latestPost.data.date}
       allHref="/writing"
-      allLabel="all writing →"
+      allLabel="all writing"
     />
   )}
 </Base>

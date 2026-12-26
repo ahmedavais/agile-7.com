@@ -1,0 +1,108 @@
+@font-face { font-family: Inter; font-weight: 400; font-style: normal; font-display: swap; src: url('../assets/fonts/inter-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: Inter; font-weight: 600; font-style: normal; font-display: swap; src: url('../assets/fonts/inter-latin-600-normal.woff2') format('woff2'); }
+@font-face { font-family: Inter; font-weight: 800; font-style: normal; font-display: swap; src: url('../assets/fonts/inter-latin-800-normal.woff2') format('woff2'); }
+@font-face { font-family: Newsreader; font-weight: 400; font-style: normal; font-display: swap; src: url('../assets/fonts/newsreader-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: Newsreader; font-weight: 500; font-style: normal; font-display: swap; src: url('../assets/fonts/newsreader-latin-500-normal.woff2') format('woff2'); }
+@font-face { font-family: Newsreader; font-weight: 400; font-style: italic; font-display: swap; src: url('../assets/fonts/newsreader-latin-400-italic.woff2') format('woff2'); }
+:root {
+  --color-ink: #1F1D1A;
+  --color-paper: #FBFAF7;
+  --color-stone: #57524A;
+  --color-line: #B8AF9E;
+  --color-panel: #E8E2D6;
+  --color-bar: #A7A197;
+  --color-box: #BDB5A6;
+  --color-writing: #277773;
+  --color-toys: #C2410C;
+  --color-petals: #43C1BB;
+  --color-good: #4A6A12;
+  --color-problem: #9F1239;
+  --color-on-accent: #FFFFFF;
+  --card-ink: #1F1D1A;
+  --card-aqua: #99E9F2;
+  --card-butter: #FFEC99;
+  --card-haze: #C5D8F7;
+  --card-apricot: #FFD8A8;
+  --card-lime: #D8F5A2;
+  --card-honey: #F5D76E;
+  --card-lilac: #E5DBFF;
+  --card-sky: #A5D8FF;
+  --card-mint: #96F2D7;
+  --card-orchid: #F8AAEA;
+  --card-bluebell: #AAC5F8;
+  --card-cream: #FFE8CC;
+  --card-leaf: #B2F2BB;
+  --card-blush: #FFC9DE;
+  --font-reading: Newsreader, Georgia, serif;
+  --font-interface: Inter, system-ui, sans-serif;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-heavy: 800;
+  --size-caption: 0.875rem;
+  --size-label: 0.9375rem;
+  --size-print: 1.125rem;
+  --size-body: 1.25rem;
+  --size-lead: 1.375rem;
+  --size-heading: 1.75rem;
+  --size-title: clamp(2rem, 7vw, 2.75rem);
+  --size-display: 4.5rem;
+  --size-poster: 5.5rem;
+  --size-emoji: 3.5rem;
+  --size-slide-label: 3.125rem;
+  --size-slide-heading: 5rem;
+  --size-slide-title: 8rem;
+  --leading-tight: 1.12;
+  --leading-snug: 1.35;
+  --leading-reading: 1.6;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 80px;
+  --space-10: 128px;
+  --measure-reading: 40rem;
+  --measure-wide: 67.5rem;
+  --measure-card: 18rem;
+  --radius-small: 6px;
+  --radius-card: 18px;
+  --radius-pill: 999px;
+  --stroke-rule: 1px;
+  --stroke-diagram: 2px;
+  --stroke-accent: 4px;
+  --stroke-slide: 6px;
+  --lift-move: translateY(-4px) rotate(-0.6deg);
+  --lift-shadow: 0 14px 30px -12px rgb(0 0 0 / 0.35);
+  --lift-time: 160ms;
+  --frame-share-width: 1200px;
+  --frame-share-height: 630px;
+  --frame-header-width: 1456px;
+  --frame-header-height: 600px;
+  --frame-letter-width: 816px;
+  --frame-letter-height: 1056px;
+  --frame-slide-width: 1920px;
+  --frame-slide-height: 1080px;
+}
+:root { --accent: var(--color-writing); }
+[data-place='toys'] { --accent: var(--color-toys); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --color-ink: #EEEAE2;
+    --color-paper: #161513;
+    --color-stone: #AAA397;
+    --color-line: #5C564E;
+    --color-panel: #2F2C27;
+    --color-bar: #79736A;
+    --color-box: #5C564E;
+    --color-writing: #43C1BB;
+    --color-toys: #FF8A4C;
+    --color-petals: #43C1BB;
+    --color-good: #A9CF62;
+    --color-problem: #FF8FA3;
+    --color-on-accent: #161513;
+  }
+}

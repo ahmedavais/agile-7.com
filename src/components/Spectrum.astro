@@ -1,4 +1,6 @@
 ---
+import ArrowRight from '../assets/icons/arrow-right.svg';
+
 interface Option {
   name: string;
   points: string[];
@@ -18,17 +20,17 @@ const { title, source, options, from, to } = Astro.props;
 
 <figure class="chart spectrum">
   <figcaption><span class="chart-title">{title}</span></figcaption>
-  <div class="spectrum-scale">
-    <p class="spectrum-from">{from}</p>
+  <div class="spectrum-scale panel">
+    <p class="spectrum-from"><ArrowRight class="arrow" aria-hidden="true" />{from}</p>
     <ol>
       {options.map((option) => (
-        <li class:list={{ highlight: option.highlight }}>
+        <li class:list={['box', { highlight: option.highlight }]}>
           <span class="spectrum-name">{option.name}</span>
           {option.points.map((point) => <span class="spectrum-point">{point}</span>)}
         </li>
       ))}
     </ol>
-    <p class="spectrum-to">{to}</p>
+    <p class="spectrum-to"><ArrowRight class="arrow" aria-hidden="true" />{to}</p>
   </div>
   <p class="chart-source">{source}</p>
 </figure>

@@ -1,8 +1,10 @@
 ---
-import { Font } from 'astro:assets';
+import inter from '../assets/fonts/inter-latin-400-normal.woff2?url';
+import newsreader from '../assets/fonts/newsreader-latin-400-normal.woff2?url';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import { publicPath } from '../lib/public-path';
+import '../styles/tokens.css';
 import '../styles/global.css';
 
 const SITE_SHARE_IMAGE = {
@@ -42,9 +44,7 @@ const canonical = firstPublishedAt ?? pageUrl;
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content={shareImage.alt} />
     <meta name="twitter:card" content="summary_large_image" />
-    <Font cssVariable="--font-serif" preload />
-    <Font cssVariable="--font-sans" preload />
-    <Font cssVariable="--font-mono" />
+    {[newsreader, inter].map((font) => <link rel="preload" href={font} as="font" type="font/woff2" crossorigin />)}
   </head>
   <body>
     <div class="wrap">
