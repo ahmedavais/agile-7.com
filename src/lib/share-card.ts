@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { Resvg } from '@resvg/resvg-js';
@@ -13,14 +14,32 @@ export interface ShareCard {
 
 const require = createRequire(import.meta.url);
 const LONGEST_LARGE_TITLE = 60;
+const VERSION_LENGTH = 8;
 const WIDTH = 1200;
 const HEIGHT = 630;
 const TEXT_ALREADY_DRAWN_AS_PATHS = { font: { loadSystemFonts: false } };
 const COLORS = { background: '#fbfaf7', text: '#1f1d1a', muted: '#57524a', accent: '#277773', brandTeal: '#43c1bb', backgroundClear: 'rgba(251, 250, 247, 0)' };
 const PICTURE = { width: 840, height: 473, sideFade: 160, topFade: 120 };
 
+export interface CardEntry {
+  title: string;
+  picture?: { src: string };
+}
+
+export function shareCardOf(section: Section, entry: CardEntry): ShareCard {
+  return { section, title: entry.title, picture: entry.picture && `src/content/${section}/${entry.picture.src}` };
+}
+
 export function shareCardPath(section: Section, slug: string): string {
   return `/share/${section}/${slug}.png`;
+}
+
+export async function versionedShareCardPath(card: ShareCard, slug: string): Promise<string> {
+  return `${shareCardPath(card.section, slug)}?v=${shareCardVersion(await renderShareCard(card))}`;
+}
+
+export function shareCardVersion(png: Uint8Array): string {
+  return createHash('sha256').update(png).digest('hex').slice(0, VERSION_LENGTH);
 }
 
 export async function renderShareCard(card: ShareCard): Promise<Uint8Array<ArrayBuffer>> {
