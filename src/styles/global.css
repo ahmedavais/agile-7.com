@@ -135,6 +135,39 @@ code, pre { font-family: var(--font-code); font-size: 0.85em; }
 .spectrum-from .arrow { rotate: -90deg; }
 .spectrum-to .arrow { rotate: 90deg; }
 
+.climb .panel, .wall .panel { display: grid; }
+.climb p, .wall p { margin: 0; }
+.climb svg:not(.arrow), .wall-fan svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: var(--color-ink); stroke-width: var(--stroke-diagram); }
+.climb polyline, .wall-fan path { vector-effect: non-scaling-stroke; }
+
+.climb .panel { grid-template: 'backward goal' 'steps steps' 'today forward' / minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-2) var(--space-3); }
+.climb-steps { position: relative; grid-area: steps; }
+.climb ol { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 1fr; column-gap: var(--space-3); margin: 0; padding: 0; list-style: none; }
+.climb li { display: grid; align-content: center; margin: var(--space-1) 0; padding: var(--space-3); text-wrap: balance; }
+.climb li.highlight, .climb-today, .climb-goal { font-weight: var(--weight-semibold); }
+.climb-today { grid-area: today; }
+.climb-goal { grid-area: goal; align-self: end; }
+.climb-direction { display: flex; gap: var(--space-2); }
+.climb-direction .arrow { flex: none; margin-top: 2px; rotate: 90deg; }
+.climb-forward { grid-area: forward; }
+.climb-forward .arrow { rotate: -90deg; }
+.climb-backward { grid-area: backward; }
+
+.wall .panel { grid-template: 'today . horizon' 'notes fan futures' 240px 'now back .' / auto minmax(0, 1fr) auto; row-gap: var(--space-2); }
+.wall-today, .wall-horizon { font-weight: var(--weight-semibold); }
+.wall-today { grid-area: today; text-align: right; }
+.wall-horizon { grid-area: horizon; }
+.wall-notes { grid-area: notes; justify-self: end; height: 100%; border-right: var(--stroke-diagram) solid var(--color-ink); fill: var(--color-bar); }
+.wall-fan { position: relative; grid-area: fan; }
+.wall-note { display: inline-block; width: 14px; height: 14px; margin-right: var(--space-1); background: var(--color-bar); }
+.wall-fan .wall-note { position: absolute; }
+.wall-futures { grid-area: futures; display: grid; align-items: center; padding-left: var(--space-3); border-left: var(--stroke-diagram) solid var(--color-ink); }
+.wall-futures span:last-child { display: block; }
+.wall-now { grid-area: now; }
+.wall-back { position: relative; grid-area: back; padding-bottom: var(--space-5); text-align: center; text-wrap: balance; }
+.wall-back::after { content: ''; position: absolute; right: 0; bottom: calc(var(--space-3) - var(--stroke-accent) / 2); left: var(--space-2); border-bottom: var(--stroke-accent) solid var(--accent); }
+.wall-back .arrow { position: absolute; bottom: 0; left: 0; width: var(--space-5); height: var(--space-5); stroke: var(--accent); stroke-width: 4; rotate: 180deg; }
+
 @media (min-width: 640px) {
   .panel { padding: var(--space-5); }
   .bar-chart .panel { grid-template-columns: max-content minmax(0, 1fr); column-gap: var(--space-4); }
@@ -149,6 +182,7 @@ code, pre { font-family: var(--font-code); font-size: 0.85em; }
   .spectrum-to { justify-content: flex-end; }
   .spectrum-from .arrow { rotate: 180deg; }
   .spectrum-to .arrow { order: 1; rotate: none; }
+  .climb .panel, .climb ol { column-gap: var(--space-6); }
 }
 
 .talks li, .written-elsewhere li { margin-bottom: var(--space-2); }
