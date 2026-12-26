@@ -3,16 +3,15 @@ import ArrowRight from '../assets/icons/arrow-right.svg';
 import { climbLayout } from '../lib/climb-layout';
 
 const NO_BREAK = '\u2060';
-const goal = 'Several service lines that feed each other';
 const steps = [
-  'Double down on the core delivery practice',
-  'Experiments to test market fit',
-  'Consultants who can explain the offerings',
-  'People hired for the new services',
-  'A track record: NPS, referrals, case studies',
-  'Thought leadership through conferences and content',
-  `Access to C-${NO_BREAK}suite and repeat buyers`,
-  goal,
+  { words: 'Double down on the core delivery practice', look: 'note-yellow' },
+  { words: 'Experiments to test market fit', look: 'note-aqua' },
+  { words: 'Consultants who can explain the offerings', look: 'note-coral' },
+  { words: 'People hired for the new services', look: 'note-purple' },
+  { words: 'A track record: NPS, referrals, case studies', look: 'note-yellow' },
+  { words: 'Thought leadership through conferences and content', look: 'note-aqua' },
+  { words: `Access to C-${NO_BREAK}suite and repeat buyers`, look: 'note-coral' },
+  { words: 'Several service lines that feed each other', look: 'climb-destination' },
 ];
 const places = climbLayout(steps.length);
 ---
@@ -26,8 +25,8 @@ const places = climbLayout(steps.length);
         <polyline points={places.map(({ x, y }) => `${x},${y}`).join(' ')} />
       </svg>
       <ol>
-        {steps.map((step, index) => (
-          <li class:list={['box', { highlight: step === goal }]} style={`grid-area: ${places.at(index)?.row} / ${places.at(index)?.column} / span 2`}>{step}</li>
+        {steps.map(({ words, look }, index) => (
+          <li class={look} style={`grid-area: ${places.at(index)?.row} / ${places.at(index)?.column} / span 2`}>{words}</li>
         ))}
       </ol>
     </div>

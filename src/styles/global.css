@@ -135,16 +135,22 @@ code, pre { font-family: var(--font-code); font-size: 0.85em; }
 .spectrum-from .arrow { rotate: -90deg; }
 .spectrum-to .arrow { rotate: 90deg; }
 
+.note-yellow { --note: #F3D36B; }
+.note-aqua { --note: #9FD8D3; }
+.note-coral { --note: #F2A99A; }
+.note-purple { --note: #C9B8E8; }
+.climb, .wall { --tape: 6px; }
 .climb .panel, .wall .panel { display: grid; }
 .climb p, .wall p { margin: 0; }
-.climb svg:not(.arrow), .wall-fan svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: var(--color-ink); stroke-width: var(--stroke-diagram); }
+.climb svg:not(.arrow), .wall-fan svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: var(--color-petals); stroke-width: var(--tape); }
 .climb polyline, .wall-fan path { vector-effect: non-scaling-stroke; }
 
 .climb .panel { grid-template: 'backward goal' 'steps steps' 'today forward' / minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-2) var(--space-3); }
 .climb-steps { position: relative; grid-area: steps; }
 .climb ol { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 1fr; column-gap: var(--space-3); margin: 0; padding: 0; list-style: none; }
-.climb li { display: grid; align-content: center; margin: var(--space-1) 0; padding: var(--space-3); text-wrap: balance; }
-.climb li.highlight, .climb-today, .climb-goal { font-weight: var(--weight-semibold); }
+.climb li { display: grid; align-content: center; margin: var(--space-1) 0; padding: var(--space-3); background: var(--note); color: var(--card-ink); text-wrap: balance; }
+.climb .climb-destination { background: var(--accent); color: var(--color-on-accent); }
+.climb-destination, .climb-today, .climb-goal { font-weight: var(--weight-semibold); }
 .climb-today { grid-area: today; }
 .climb-goal { grid-area: goal; align-self: end; }
 .climb-direction { display: flex; gap: var(--space-2); }
@@ -157,11 +163,13 @@ code, pre { font-family: var(--font-code); font-size: 0.85em; }
 .wall-today, .wall-horizon { font-weight: var(--weight-semibold); }
 .wall-today { grid-area: today; text-align: right; }
 .wall-horizon { grid-area: horizon; }
-.wall-notes { grid-area: notes; justify-self: end; height: 100%; border-right: var(--stroke-diagram) solid var(--color-ink); fill: var(--color-bar); }
+.wall-notes { grid-area: notes; position: relative; z-index: 1; justify-self: end; height: 100%; overflow: visible; border-right: var(--tape) solid var(--color-petals); }
+.wall-notes rect { fill: var(--note); }
 .wall-fan { position: relative; grid-area: fan; }
-.wall-note { display: inline-block; width: 14px; height: 14px; margin-right: var(--space-1); background: var(--color-bar); }
+.wall-note { display: inline-block; width: 18px; height: 18px; margin-right: var(--space-1); background: var(--note); }
+.wall-futures .wall-note:nth-child(2) { translate: 0 3px; }
 .wall-fan .wall-note { position: absolute; }
-.wall-futures { grid-area: futures; display: grid; align-items: center; padding-left: var(--space-3); border-left: var(--stroke-diagram) solid var(--color-ink); }
+.wall-futures { grid-area: futures; display: grid; align-items: center; padding-left: var(--space-3); border-left: var(--tape) solid var(--color-petals); }
 .wall-futures span:last-child { display: block; }
 .wall-now { grid-area: now; }
 .wall-back { position: relative; grid-area: back; padding-bottom: var(--space-5); text-align: center; text-wrap: balance; }

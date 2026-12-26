@@ -2,26 +2,41 @@
 import ArrowRight from '../assets/icons/arrow-right.svg';
 
 const wall = 'A backcasting wall: tape timelines run from today on the left to 2035 on the right. Notes about the current state cluster at today, three lines fan out to Future 1, 2 and 3 at 2035, and an arrow points back from 2035 to today.';
-const currentStateNotes = [[40, 62], [18, 72], [54, 88], [30, 96], [6, 104], [46, 122], [20, 128], [54, 150], [34, 160], [10, 156]];
-const notesAlongTheWay = [{ left: 40, top: 30 }, { left: 62, top: 68 }];
-const futures = ['Future 1', 'Future 2', 'Future 3'];
+const currentStateNotes = [
+  { x: -40, y: 50, color: 'yellow' },
+  { x: -17, y: 34, color: 'aqua' },
+  { x: 8, y: 50, color: 'coral' },
+  { x: -37, y: 78, color: 'purple' },
+  { x: 18, y: 78, color: 'yellow' },
+  { x: -44, y: 146, color: 'aqua' },
+  { x: -18, y: 163, color: 'coral' },
+  { x: 12, y: 148, color: 'yellow' },
+  { x: 18, y: 178, color: 'purple' },
+  { x: -34, y: 188, color: 'aqua' },
+];
+const notesAlongTheWay = [{ left: 40, top: 30, color: 'aqua' }, { left: 62, top: 68, color: 'coral' }];
+const futures = [
+  { name: 'Future 1', notes: ['coral', 'yellow', 'aqua'] },
+  { name: 'Future 2', notes: ['yellow', 'purple', 'coral'] },
+  { name: 'Future 3', notes: ['aqua', 'coral', 'yellow'] },
+];
 ---
 
 <figure class="chart wall">
   <div class="panel" role="img" aria-label={wall}>
     <p class="wall-today">Today</p>
     <p class="wall-horizon">2035</p>
-    <svg class="wall-notes" viewBox="0 0 76 240" aria-hidden="true">
-      {currentStateNotes.map(([x, y]) => <rect x={x} y={y} width="14" height="14" />)}
+    <svg class="wall-notes" viewBox="-76 0 76 240" aria-hidden="true">
+      {currentStateNotes.map(({ x, y, color }) => <rect class={`note-${color}`} x={x} y={y} width="18" height="18" />)}
     </svg>
     <div class="wall-fan">
       <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
         <path d="M0 50 100 16.7M0 50H100M0 50 100 83.3M37 0V100" />
       </svg>
-      {notesAlongTheWay.map(({ left, top }) => <span class="wall-note" style={`left: ${left}%; top: ${top}%`} />)}
+      {notesAlongTheWay.map(({ left, top, color }) => <span class={`wall-note note-${color}`} style={`left: ${left}%; top: ${top}%`} />)}
     </div>
     <div class="wall-futures">
-      {futures.map((future) => <p><span class="wall-note" /><span class="wall-note" /><span class="wall-note" /><span>{future}</span></p>)}
+      {futures.map(({ name, notes }) => <p>{notes.map((color) => <span class={`wall-note note-${color}`} />)}<span>{name}</span></p>)}
     </div>
     <p class="wall-now">current state</p>
     <p class="wall-back"><span>work backward to today</span><ArrowRight class="arrow" aria-hidden="true" /></p>
