@@ -66,6 +66,12 @@ agile-7.com shows engineering leaders what Ahmed has done and can do: build heal
 - Analytics: Cloudflare Web Analytics, switched on in the Cloudflare dashboard, which injects its own small script at the edge. Nothing in this repo adds it, and no other trackers belong on the site.
 - Fonts are self-hosted: `tokens.css` loads the files in `src/assets/fonts/`, and `Base.astro` preloads the two every page needs first. Don't load fonts from third-party servers.
 
+## Brand
+
+Follow ~/brand/DESIGN.md for all visual and written output. Use the values in
+~/brand/tokens/ and never hard-code colors, fonts or sizes. Write in the voice
+described in ~/Documents/Development/dynamicalchange/docs/brand.md.
+
 ## Writing
 
 What agents write and what Ahmed writes is one rule for all his sites: "What agents write and what Ahmed writes" in `docs/brand.md` in the dynamicalchange repo (`~/Documents/Development/dynamicalchange`), which the `dynamical-change-brand` skill points to.
