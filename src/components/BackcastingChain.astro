@@ -1,0 +1,37 @@
+---
+import ArrowRight from '../assets/icons/arrow-right.svg';
+import { climbLayout } from '../lib/climb-layout';
+
+const NO_BREAK = '\u2060';
+const steps = [
+  { words: 'Double down on the core delivery practice', look: 'note-yellow' },
+  { words: 'Experiments to test market fit', look: 'note-aqua' },
+  { words: 'Consultants who can explain the offerings', look: 'note-coral' },
+  { words: 'People hired for the new services', look: 'note-purple' },
+  { words: 'A track record: NPS, referrals, case studies', look: 'note-yellow' },
+  { words: 'Thought leadership through conferences and content', look: 'note-aqua' },
+  { words: `Access to C-${NO_BREAK}suite and repeat buyers`, look: 'note-coral' },
+  { words: 'Several service lines that feed each other', look: 'climb-destination' },
+];
+const places = climbLayout(steps.length);
+---
+
+<figure class="chart climb">
+  <figcaption class="sr-only">The same chain read forward, as steps climbing from today to 2035</figcaption>
+  <div class="panel">
+    <p class="climb-today">Today</p>
+    <div class="climb-steps">
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <polyline points={places.map(({ x, y }) => `${x},${y}`).join(' ')} />
+      </svg>
+      <ol>
+        {steps.map(({ words, look }, index) => (
+          <li class={look} style={`grid-area: ${places.at(index)?.row} / ${places.at(index)?.column} / span 2`}>{words}</li>
+        ))}
+      </ol>
+    </div>
+    <p class="climb-goal">2035</p>
+    <p class="climb-direction climb-forward"><ArrowRight class="arrow" aria-hidden="true" />built forward from today</p>
+    <p class="climb-direction climb-backward"><ArrowRight class="arrow" aria-hidden="true" />worked out backward from 2035</p>
+  </div>
+</figure>
