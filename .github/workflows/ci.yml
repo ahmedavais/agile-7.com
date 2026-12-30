@@ -21,6 +21,7 @@ jobs:
 
   site:
     permissions:
+      actions: read
       contents: read
       pull-requests: write
     uses: ahmedavais/karkhana/.github/workflows/site-pipeline.yml@main
