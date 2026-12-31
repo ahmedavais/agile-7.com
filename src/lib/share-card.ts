@@ -7,11 +7,13 @@ import satori, { type Font } from 'satori';
 export interface ShareCard {
   title: string;
   picture?: string;
+  proof?: string;
 }
 
 export interface CardEntry {
   title: string;
   picture?: { src: string };
+  proof?: string;
 }
 
 interface Brand {
@@ -35,9 +37,10 @@ const WORDMARK = { width: 240.9, height: 48 };
 const STROKES = { width: WIDTH - 2 * MARGIN.side, height: 114.7 };
 const PICTURE = { width: 840, height: 473, sideFade: 160, topFade: 120 };
 const TITLE_BESIDE_PICTURE = 480;
+const PROOF_GAP = 20;
 
 export function shareCardOf(section: 'writing' | 'work', entry: CardEntry): ShareCard {
-  return { title: entry.title, picture: entry.picture && `src/content/${section}/${entry.picture.src}` };
+  return { title: entry.title, picture: entry.picture && `src/content/${section}/${entry.picture.src}`, proof: entry.proof };
 }
 
 export function shareCardPath(page: string): string {
@@ -58,7 +61,7 @@ export async function renderShareCard(card: ShareCard): Promise<Uint8Array<Array
 
 export async function shareCardSvg(card: ShareCard): Promise<string> {
   const brand = await brandFiles();
-  const layout = card.picture ? pictureCardLayout(card.title, brand, await imageData(card.picture, 'image/jpeg')) : textCardLayout(card.title, brand);
+  const layout = card.picture ? pictureCardLayout(card.title, brand, await imageData(card.picture, 'image/jpeg')) : textCardLayout(card, brand);
   return satori(layout, { width: WIDTH, height: HEIGHT, fonts: await cardFonts() });
 }
 
@@ -74,11 +77,20 @@ function image(src: string, size: { width: number; height: number }, style: Reco
   return { type: 'img', props: { src, width: size.width, height: size.height, style: { flexShrink: 0, ...style } } };
 }
 
-function textCardLayout(title: string, brand: Brand) {
+function textCardLayout({ title, proof }: ShareCard, brand: Brand) {
   return box({ ...cardFrame(brand), ...cardColumn() }, [
     masthead(brand),
-    titleBlock(title, brandSize(brand.tokens, titleSize(title))),
+    proof ? provenTitleBlock(title, proof, brand) : titleBlock(title, brandSize(brand.tokens, titleSize(title))),
     image(brand.strokes, STROKES),
+  ]);
+}
+
+function provenTitleBlock(title: string, proof: string, { tokens }: Brand) {
+  return box({ flexDirection: 'column', gap: PROOF_GAP }, [
+    titleBlock(title, brandSize(tokens, 'display')),
+    box({ fontFamily: 'Inter', fontWeight: 600, fontSize: brandSize(tokens, 'title'), lineHeight: 1.25, color: brandColor(tokens, 'stone') }, [
+      balanced(proof),
+    ]),
   ]);
 }
 
@@ -115,9 +127,13 @@ function masthead({ tokens, wordmark }: Brand) {
   ]);
 }
 
+function balanced(text: string) {
+  return { type: 'div', props: { style: { width: '100%', textWrap: 'balance' }, children: text } };
+}
+
 function titleBlock(title: string, fontSize: number, width: number | string = '100%') {
   return box({ width, fontFamily: 'Newsreader', fontSize, lineHeight: 1.12 }, [
-    { type: 'div', props: { style: { width: '100%', textWrap: 'balance' }, children: title } },
+    balanced(title),
   ]);
 }
 
@@ -164,7 +180,7 @@ export function pictureTitleSize(title: string): 'display' | 'title' {
   return title.length <= LONGEST_LARGE_PICTURE_TITLE ? 'display' : 'title';
 }
 
-export function shareCardAlt(title: string, pictureAlt?: string): string {
+export function shareCardAlt(title: string, alsoOnCard?: string): string {
   const byline = `${title}, by Ahmed Avais on agile-7.com`;
-  return pictureAlt ? `${byline}. ${pictureAlt}` : byline;
+  return alsoOnCard ? `${byline}. ${alsoOnCard}` : byline;
 }

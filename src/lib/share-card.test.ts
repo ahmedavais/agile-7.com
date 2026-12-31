@@ -24,6 +24,12 @@ describe('shareCardOf', () => {
 
     expect(card).toEqual({ title: 'Backcasting to 2035', picture: undefined });
   });
+
+  it('carries a case study’s proof line', () => {
+    const card = shareCardOf('work', { title: 'Making room to learn', proof: 'Job satisfaction rose by at least 15%.' });
+
+    expect(card.proof).toBe('Job satisfaction rose by at least 15%.');
+  });
 });
 
 describe('shareCardVersion', () => {
@@ -88,6 +94,14 @@ describe('shareCardSvg', () => {
 
     expect(svg).toContain(readFileSync(PICTURE).toString('base64'));
     expect(svg).not.toContain(drawingOf('motif-writing-light.svg'));
+  });
+
+  it('draws a case study’s proof line under its title', async () => {
+    const withoutProof = await shareCardSvg({ title: 'Making room to learn' });
+
+    const withProof = await shareCardSvg({ title: 'Making room to learn', proof: 'Job satisfaction rose by at least 15%.' });
+
+    expect(withProof).not.toBe(withoutProof);
   });
 
   it('names the site on every card', async () => {
@@ -165,5 +179,11 @@ describe('shareCardAlt', () => {
     const alt = shareCardAlt('Too certain to grow', 'A person steps off a big wooden wheel onto blue stepping stones.');
 
     expect(alt).toBe('Too certain to grow, by Ahmed Avais on agile-7.com. A person steps off a big wooden wheel onto blue stepping stones.');
+  });
+
+  it('reads out a case study’s proof line', () => {
+    const alt = shareCardAlt('Making room to learn', 'Job satisfaction rose by at least 15%.');
+
+    expect(alt).toBe('Making room to learn, by Ahmed Avais on agile-7.com. Job satisfaction rose by at least 15%.');
   });
 });
