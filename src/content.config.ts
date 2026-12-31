@@ -16,7 +16,7 @@ const writing = defineCollection({
 const work = defineCollection({
   loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/work' }),
   schema: z.object({
-    title: z.string(),
+    title: z.string().max(40),
     summary: z.string(),
     date: z.coerce.date(),
     proof: z.string().max(80),
