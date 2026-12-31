@@ -19,6 +19,7 @@ const work = defineCollection({
     title: z.string(),
     summary: z.string(),
     date: z.coerce.date(),
+    proof: z.string().max(80),
   }),
 });
 
