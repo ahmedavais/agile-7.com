@@ -7,7 +7,7 @@ canonical: https://dynamicalchange.com/p/problems-that-dont-stay-solved
 
 Plenty of things didn’t take.
 
-In one of my past engagements, I spent a year leading a transformation with the IT department of a healthcare organization. I wrote about that year in [Not the coach for us](https://agile-7.com/work/not-the-coach-for-us). By the end of it, stable teams with backlogs had taken on work that used to go to committees, and every area we surveyed had improved.
+In one of my past engagements, I spent a year leading a transformation with the IT department of a healthcare organization. I wrote about that year in [Not the coach for us](/work/not-the-coach-for-us). By the end of it, stable teams with backlogs had taken on work that used to go to committees, and every area we surveyed had improved.
 
 Then I left. Lasting change comes from the people who stay after the coach leaves, so the more useful question is what happened next.
 
